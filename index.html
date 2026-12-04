@@ -4,308 +4,842 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>сумочка 37 — готовые наборы в роддом</title>
-    <!-- Подключение шрифтов Google Fonts: Inter для чистого текста, Cormorant Garamond для элегантности, Caveat для рукописной приписки -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        cream: '#FAF7F2',
-                        creamDark: '#F2ECE3',
-                        blush: '#E8C5B8',
-                        blushDark: '#D8A998',
-                        sage: '#8FA395',
-                        sageDark: '#728778',
-                        charcoal: '#2C2B29',
-                        charcoalLight: '#5C5A55',
+                        cream: '#FAF6F0',
+                        warmWhite: '#FFFDF9',
+                        blush: '#F3D8CE',
+                        blushDark: '#DFB6A7',
+                        sage: '#C4D1C0',
+                        sageDark: '#8DA388',
+                        charcoal: '#2C2A29',
+                        charcoalLight: '#5C5855'
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Cormorant Garamond', 'serif'],
-                        hand: ['Caveat', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Caveat"', 'cursive'],
+                        sans: ['"Manrope"', 'sans-serif']
                     },
                     boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(44, 43, 41, 0.06)',
-                        'card': '0 4px 24px -4px rgba(44, 43, 41, 0.04)',
+                        card: '0 10px 30px -10px rgba(44, 42, 41, 0.08)',
+                        soft: '0 20px 40px -15px rgba(44, 42, 41, 0.12)'
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Кастомные плавные стили и микроанимации */
         body {
-            background-color: #FAF7F2;
-            color: #2C2B29;
+            background-color: #FAF6F0;
+            color: #2C2A29;
+            font-family: 'Manrope', sans-serif;
             overflow-x: hidden;
         }
-
-        /* Эффект матового стекла для прозрачной сумки */
-        .pvc-bag {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.25) 100%);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 2px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 20px 50px rgba(143, 163, 149, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.6);
-        }
-
-        /* Анимация появления при скролле */
         .reveal {
             opacity: 0;
-            transform: translateY(24px);
-            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(20px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
         }
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
-
-        /* Лёгкое покачивание элементов в сумке */
-        @keyframes floatSlow {
+        @keyframes floatBag {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-6px) rotate(1.5deg); }
+            50% { transform: translateY(-8px) rotate(0.8deg); }
         }
-        .animate-float {
-            animation: floatSlow 5s ease-in-out infinite;
+        .bag-float {
+            animation: floatBag 6s ease-in-out infinite;
         }
-        .animate-float-delayed {
-            animation: floatSlow 6s ease-in-out 1.5s infinite;
-        }
-
-        /* Кастомный скроллбар для модальных окон */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FAF7F2;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D8A998;
-            border-radius: 10px;
-        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF6F0; }
+        ::-webkit-scrollbar-thumb { background: #DFB6A7; border-radius: 4px; }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-blush selection:text-charcoal">
+<body class="antialiased selection:bg-blush selection:text-charcoal">
 
-    <!-- ШАПКА САЙТА (НАВИГАЦИЯ) -->
-    <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-charcoal/5 transition-all">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Логотип -->
-            <a href="#" class="group flex flex-col items-start leading-none">
-                <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-charcoal">сумочка 37</span>
-                <span class="font-hand text-xl sm:text-2xl text-sageDark -mt-1.5 ml-6 group-hover:text-blushDark transition-colors">в роддом</span>
+    <!-- КОНФИГУРАЦИЯ GOOGLE ТАБЛИЦЫ (вставьте ID вашей таблицы между кавычками) -->
+    <script>
+        const CONFIG = {
+            SHEET_ID: '', // Например: '1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms'
+            TELEGRAM_USERNAME: 'sumochka37_manager',
+            PHONE_DISPLAY: '+7 (900) 370-37-37',
+            PHONE_RAW: '+79003703737'
+        };
+    </script>
+
+    <!-- Шапка -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-charcoal/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="#" class="inline-flex flex-col items-center group">
+                <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-charcoal leading-none">сумочка 37</span>
+                <span class="font-script text-xl sm:text-2xl text-sageDark -mt-1.5 -rotate-2 group-hover:rotate-0 transition-transform">в роддом</span>
             </a>
 
-            <!-- Навигация для десктопа -->
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-charcoalLight">
-                <a href="#benefits" class="hover:text-charcoal transition-colors">Почему мы</a>
-                <a href="#bags-structure" class="hover:text-charcoal transition-colors">3 этапа</a>
-                <a href="#catalog" class="hover:text-charcoal transition-colors">Готовые наборы</a>
-                <a href="#constructor" class="hover:text-charcoal transition-colors">Собрать свою</a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoalLight">
+                <a href="#stages" class="hover:text-charcoal transition-colors">3 этапа</a>
+                <a href="#sets" class="hover:text-charcoal transition-colors">Готовые наборы</a>
+                <a href="#builder" class="hover:text-charcoal transition-colors">Конструктор</a>
                 <a href="#faq" class="hover:text-charcoal transition-colors">Вопросы</a>
             </nav>
 
-            <!-- Кнопка связи / заказа в шапке -->
-            <div class="flex items-center space-x-3">
-                <button onclick="openOrderModal('Консультация по выбору сумки', 0)" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full text-sm font-medium bg-charcoal text-cream hover:bg-sageDark transition-all shadow-sm cursor-pointer">
-                    Заказать звонок
-                </button>
-                <!-- Мобильное меню кнопка -->
-                <button id="mobile-menu-btn" aria-label="Открыть меню" class="md:hidden p-2 rounded-xl text-charcoal hover:bg-creamDark transition-colors">
+            <div class="flex items-center gap-3">
+                <a href="#sets" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-charcoal text-warmWhite text-sm font-medium hover:bg-charcoal/90 transition-all">
+                    Выбрать набор
+                </a>
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl text-charcoal hover:bg-blush/30" aria-label="Меню">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/>
                     </svg>
                 </button>
             </div>
         </div>
-
-        <!-- Выпадающее мобильное меню -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-charcoal/10 px-4 pt-2 pb-6 space-y-3">
-            <a href="#benefits" class="mobile-link block py-2 text-base font-medium text-charcoal">Почему это удобно</a>
-            <a href="#bags-structure" class="mobile-link block py-2 text-base font-medium text-charcoal">Как устроены 3 сумки</a>
-            <a href="#catalog" class="mobile-link block py-2 text-base font-medium text-charcoal">Готовые наборы</a>
-            <a href="#constructor" class="mobile-link block py-2 text-base font-medium text-charcoal">Собрать свой состав</a>
-            <a href="#faq" class="mobile-link block py-2 text-base font-medium text-charcoal">Частые вопросы</a>
-            <button onclick="openOrderModal('Заказ с мобильного меню', 0)" class="w-full mt-2 py-3 rounded-full bg-charcoal text-cream font-medium text-center">
-                Оформить заказ
-            </button>
+        <!-- Мобильное меню -->
+        <div id="mobileMenu" class="hidden md:hidden bg-warmWhite border-b border-charcoal/10 px-6 py-4 space-y-3 text-sm font-medium">
+            <a href="#stages" class="block py-1.5 text-charcoalLight hover:text-charcoal">3 этапа в роддом</a>
+            <a href="#sets" class="block py-1.5 text-charcoalLight hover:text-charcoal">Готовые наборы</a>
+            <a href="#builder" class="block py-1.5 text-charcoalLight hover:text-charcoal">Собрать свой состав</a>
+            <a href="#faq" class="block py-1.5 text-charcoalLight hover:text-charcoal">Частые вопросы</a>
         </div>
     </header>
 
-    <!-- ГЛАВНЫЙ ЭКРАН (HERO) -->
-    <section class="relative pt-10 pb-20 sm:pt-16 sm:pb-28 overflow-hidden">
-        <!-- Мягкие фоновые декоративные пятна -->
-        <div class="absolute top-10 -left-20 w-72 h-72 bg-blush/35 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-10 -right-20 w-96 h-96 bg-sage/25 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-                
-                <!-- Левая текстовая колонка -->
+    <!-- Первый экран -->
+    <section class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-blush/50 text-xs sm:text-sm font-medium text-charcoalLight mb-6 shadow-sm">
-                        <span class="w-2 h-2 rounded-full bg-sage"></span>
-                        Одобрено акушерами-гинекологами • Доставка за 1 день
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warmWhite border border-charcoal/10 text-xs sm:text-sm text-charcoalLight mb-6 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-sageDark"></span>
+                        <span id="hero-badge">Одобрено акушерами • Доставка по Иваново и РФ</span>
                     </div>
 
-                    <!-- Главный заголовок + стилистическая приписка снизу -->
-                    <div class="mb-6">
-                        <h1 class="font-serif text-6xl sm:text-7xl lg:text-8xl font-semibold tracking-tight text-charcoal leading-[0.95]">
+                    <h1 class="inline-flex flex-col items-center lg:items-start mb-6">
+                        <span class="font-serif text-6xl sm:text-7xl lg:text-8xl font-semibold tracking-tight text-charcoal leading-none">
                             сумочка 37
-                        </h1>
-                        <div class="mt-1 sm:mt-2 lg:ml-24 inline-block">
-                            <span class="font-hand text-4xl sm:text-5xl lg:text-6xl text-blushDark font-semibold tracking-wide inline-block transform -rotate-2">
-                                в роддом
-                            </span>
-                            <!-- Декоративный рукописный росчерк -->
-                            <svg class="w-32 sm:w-40 h-3 text-sage -mt-1 mx-auto" viewBox="0 0 160 12" fill="none">
-                                <path d="M2 9C45 2 115 2 158 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </span>
+                        <span class="font-script text-4xl sm:text-5xl lg:text-6xl text-sageDark -mt-2 sm:-mt-3 self-center lg:self-end lg:mr-4 -rotate-2 relative">
+                            в роддом
+                            <svg class="w-full h-3 text-sageDark/50 -mt-1" viewBox="0 0 200 12" fill="none">
+                                <path d="M2 9C55 3 145 2 198 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
                             </svg>
-                        </div>
-                    </div>
+                        </span>
+                    </h1>
 
-                    <p class="text-base sm:text-lg text-charcoalLight max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
-                        Спокойствие будущей мамы в одном комплекте. Всё необходимое для вас и малыша уже бережно собрано, простерилизовано и разложено по прозрачным сумочкам согласно требованиям роддомов.
+                    <p id="hero-subtitle" class="text-base sm:text-lg text-charcoalLight max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Спокойствие будущей мамы в одном комплекте. Всё необходимое для вас и малыша уже бережно собрано, проверено по срокам годности и разложено по прозрачным ПВХ-сумочкам согласно требованиям СанПиН.
                     </p>
 
-                    <!-- Кнопки действий -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#catalog" class="w-full sm:w-auto px-8 py-4 rounded-full bg-charcoal text-cream font-medium text-base hover:bg-sageDark transition-all shadow-soft text-center">
+                    <div class="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start mb-12">
+                        <a href="#sets" class="px-8 py-4 rounded-full bg-charcoal text-warmWhite font-medium text-sm sm:text-base hover:bg-charcoal/90 transition-all shadow-soft text-center">
                             Выбрать готовый набор
                         </a>
-                        <a href="#constructor" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-charcoal border border-charcoal/15 font-medium text-base hover:border-blushDark hover:bg-blush/10 transition-all text-center">
+                        <a href="#builder" class="px-8 py-4 rounded-full bg-warmWhite text-charcoal border border-charcoal/15 font-medium text-sm sm:text-base hover:border-charcoal/40 transition-all text-center">
                             Собрать свою сумочку
                         </a>
                     </div>
 
-                    <!-- Мини-факты под кнопками -->
-                    <div class="mt-10 pt-8 border-t border-charcoal/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-left">
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-charcoal/10 max-w-lg mx-auto lg:mx-0">
                         <div>
                             <div class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">3 сумки</div>
-                            <div class="text-xs sm:text-sm text-charcoalLight">родзал, палата и выписка</div>
+                            <div class="text-xs text-charcoalLight mt-0.5">родзал, палата и выписка</div>
                         </div>
                         <div>
                             <div class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">0+ гипо</div>
-                            <div class="text-xs sm:text-sm text-charcoalLight">безопасные составы</div>
+                            <div class="text-xs text-charcoalLight mt-0.5">безопасные составы</div>
                         </div>
                         <div>
                             <div class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">100%</div>
-                            <div class="text-xs sm:text-sm text-charcoalLight">по списку Минздрава</div>
+                            <div class="text-xs text-charcoalLight mt-0.5">по списку роддомов</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Правая колонка: Иллюстрация прозрачной сумки в роддом -->
+                <!-- Визуализация прозрачной сумки -->
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-72 sm:w-80 h-80 sm:h-96 flex flex-col items-center justify-end">
-                        
-                        <!-- Ручки сумки -->
-                        <div class="w-36 h-20 border-4 border-blushDark/70 rounded-t-full -mb-6 z-0"></div>
-                        
-                        <!-- Корпус прозрачной ПВХ-сумки -->
-                        <div class="pvc-bag relative w-full h-72 sm:h-80 rounded-3xl p-5 flex flex-col justify-between z-10 overflow-hidden">
-                            <!-- Окантовка сумки -->
-                            <div class="absolute inset-0 rounded-3xl border-4 border-blush/60 pointer-events-none"></div>
-                            
-                            <!-- Молния сверху -->
-                            <div class="w-full h-2 border-b-2 border-dashed border-blushDark/50 flex justify-end items-center pr-2">
-                                <div class="w-4 h-2.5 bg-blushDark rounded-sm"></div>
+                    <div class="relative w-full max-w-md bag-float">
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-blush/50 via-sage/30 to-transparent rounded-[2.5rem] blur-2xl"></div>
+                        <div class="relative bg-warmWhite/80 backdrop-blur-md border-2 border-white rounded-[2rem] p-6 sm:p-8 shadow-soft">
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="px-3 py-1 rounded-full bg-blush/40 text-xs font-medium text-charcoal">ПВХ • Сертифицировано</span>
+                                <span class="font-script text-xl text-sageDark">готово к 37 неделе</span>
                             </div>
 
-                            <!-- Содержимое внутри сумки (векторные стилизованные предметы) -->
-                            <div class="relative flex-1 my-2 flex items-center justify-center">
-                                <!-- Мягкий плед / пелёнка -->
-                                <div class="animate-float absolute left-2 bottom-2 w-28 h-32 bg-creamDark rounded-2xl border border-charcoal/5 p-3 shadow-sm transform -rotate-6 flex flex-col justify-between">
-                                    <div class="w-full h-2 bg-blush/50 rounded-full"></div>
-                                    <div class="w-3/4 h-2 bg-sage/40 rounded-full"></div>
-                                    <span class="text-[10px] font-medium text-charcoalLight">Муслин 100%</span>
-                                </div>
-
-                                <!-- Бутылочка / крем для малыша -->
-                                <div class="animate-float-delayed absolute right-3 bottom-3 w-20 h-36 bg-white/95 rounded-2xl border border-sage/30 p-2.5 shadow-sm transform rotate-6 flex flex-col items-center justify-between">
-                                    <div class="w-8 h-4 bg-sage rounded-t-lg"></div>
-                                    <div class="w-10 h-10 rounded-full bg-blush/30 flex items-center justify-center text-sageDark font-serif font-bold text-sm">0+</div>
-                                    <span class="text-[9px] text-center text-charcoalLight leading-tight">Нежный уход</span>
-                                </div>
-
-                                <!-- Папка для документов -->
-                                <div class="absolute top-2 left-1/2 -translate-x-1/2 w-44 h-16 bg-blush/35 backdrop-blur-sm rounded-xl border border-white/80 px-3 py-2 flex items-center gap-2 shadow-sm">
-                                    <div class="w-7 h-7 rounded-full bg-white flex items-center justify-center text-blushDark">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                    </div>
-                                    <div>
-                                        <div class="text-[11px] font-semibold text-charcoal">Обменная карта</div>
-                                        <div class="text-[9px] text-charcoalLight">Отдельный карман</div>
-                                    </div>
-                                </div>
+                            <!-- Иллюстрация / Фото с первого экрана -->
+                            <div id="hero-visual-container" class="aspect-[4/3] rounded-2xl bg-gradient-to-b from-cream to-blush/20 border border-charcoal/5 flex items-center justify-center p-4 overflow-hidden">
+                                <svg viewBox="0 0 320 230" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Ручки сумки -->
+                                    <path d="M105 68C105 32 130 18 160 18C190 18 215 32 215 68" stroke="#2C2A29" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M115 68C115 40 135 28 160 28C185 28 205 40 205 68" stroke="#DFB6A7" stroke-width="3" stroke-linecap="round"/>
+                                    <!-- Предметы внутри (на заднем плане) -->
+                                    <rect x="68" y="92" width="58" height="96" rx="12" fill="#C4D1C0"/>
+                                    <rect x="78" y="106" width="38" height="10" rx="5" fill="#FFFDF9" opacity="0.8"/>
+                                    <rect x="134" y="84" width="52" height="104" rx="14" fill="#F3D8CE"/>
+                                    <circle cx="160" cy="115" r="14" fill="#FFFDF9" opacity="0.85"/>
+                                    <rect x="194" y="98" width="56" height="90" rx="12" fill="#E6DFD5"/>
+                                    <path d="M206 120H238M206 132H230" stroke="#5C5855" stroke-width="2.5" stroke-linecap="round"/>
+                                    <!-- Прозрачный корпус сумки -->
+                                    <rect x="48" y="68" width="224" height="136" rx="22" fill="#FFFFFF" fill-opacity="0.35" stroke="#2C2A29" stroke-width="2.5"/>
+                                    <!-- Молния и окантовка -->
+                                    <line x1="50" y1="82" x2="270" y2="82" stroke="#DFB6A7" stroke-width="3" stroke-dasharray="6 4"/>
+                                    <!-- Бирка -->
+                                    <g transform="translate(188, 146) rotate(-5)">
+                                        <rect width="74" height="36" rx="8" fill="#FFFDF9" stroke="#2C2A29" stroke-width="1.5"/>
+                                        <text x="37" y="16" text-anchor="middle" fill="#2C2A29" font-family="serif" font-size="11" font-weight="bold">сумочка 37</text>
+                                        <text x="37" y="29" text-anchor="middle" fill="#8DA388" font-family="cursive" font-size="12">в роддом</text>
+                                    </g>
+                                    <!-- Блик ПВХ -->
+                                    <path d="M66 95L92 182" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+                                    <path d="M80 95L98 155" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                                </svg>
                             </div>
 
-                            <!-- Фирменная нашивка на сумке -->
-                            <div class="mx-auto bg-white/95 px-4 py-1.5 rounded-xl border border-blush/40 shadow-sm text-center">
-                                <span class="font-serif text-base font-semibold text-charcoal block leading-none">сумочка 37</span>
-                                <span class="font-hand text-sm text-sageDark block leading-none">в роддом</span>
-                            </div>
-                        </div>
-
-                        <!-- Плавающий бейдж рядом с сумкой -->
-                        <div class="absolute -bottom-4 -left-4 sm:-left-8 bg-white rounded-2xl p-3.5 shadow-soft border border-creamDark flex items-center gap-3 z-20">
-                            <div class="w-10 h-10 rounded-full bg-sage/20 text-sageDark flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            </div>
-                            <div>
-                                <div class="text-xs font-semibold text-charcoal">Проверено по списку</div>
-                                <div class="text-[11px] text-charcoalLight">38 необходимых позиций</div>
+                            <div class="mt-5 flex items-center justify-between text-xs text-charcoalLight">
+                                <span>✓ Без запаха пластика</span>
+                                <span>✓ Прочные ручки до 15 кг</span>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- БЛОК ПРЕИМУЩЕСТВ -->
-    <section id="benefits" class="py-16 sm:py-24 bg-white/60 border-y border-charcoal/5">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 3 этапа -->
+    <section id="stages" class="py-16 sm:py-24 bg-warmWhite border-y border-charcoal/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-                <span class="font-hand text-2xl sm:text-3xl text-sageDark">Забота в каждой детали</span>
+                <span class="font-script text-2xl sm:text-3xl text-sageDark">порядок без суеты</span>
                 <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mt-1">
-                    Почему это спасает нервы на 37-й неделе
+                    Всё разложено по 3 сумочкам
                 </h2>
-                <p class="text-charcoalLight mt-3 text-sm sm:text-base">
-                    Вам не нужно бегать по аптекам и маркетплейсам, сверяя десятки списков. Мы уже всё продумали.
+                <p class="text-sm sm:text-base text-charcoalLight mt-3">
+                    В ответственный момент ни вам, ни акушерке не придётся искать пелёнки или документы на дне общего пакета.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                <!-- Карточка 1 -->
+            <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
                 <div class="reveal bg-cream rounded-3xl p-7 sm:p-8 border border-charcoal/5 shadow-card hover:-translate-y-1 transition-transform">
-                    <div class="w-12 h-12 rounded-2xl bg-blush/35 text-charcoal flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-11 h-11 rounded-2xl bg-blush/50 font-serif text-xl font-bold flex items-center justify-center">01</span>
+                        <span class="text-xs font-medium px-3 py-1 rounded-full bg-warmWhite text-charcoalLight">Маленькая • S</span>
                     </div>
-                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Строго по СанПиН</h3>
-                    <p class="text-sm text-charcoalLight leading-relaxed">
-                        Тканевые сумки и чемоданы в роддом не пускают. Наши прозрачные ПВХ-сумки легко моются, не имеют запаха и разрешены во всех роддомах страны.
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2">В родильный зал</h3>
+                    <p class="text-sm text-charcoalLight leading-relaxed mb-4">
+                        То, что нужно сразу при поступлении: папка для документов, вода, перекус, впитывающие пелёнки, чулки, носочки и шапочка для первой встречи с малышом.
                     </p>
+                    <div class="text-xs font-medium text-sageDark">Подписана: «Родзал»</div>
                 </div>
 
-                <!-- Карточка 2 -->
                 <div class="reveal bg-cream rounded-3xl p-7 sm:p-8 border border-charcoal/5 shadow-card hover:-translate-y-1 transition-transform">
-                    <div class="w-12 h-12 rounded-2xl bg-sage/25 text-charcoal flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-11 h-11 rounded-2xl bg-sage/35 font-serif text-xl font-bold flex items-center justify-center">02</span>
+                        <span class="text-xs font-medium px-3 py-1 rounded-full bg-warmWhite text-charcoalLight">Большая • L</span>
                     </div>
-                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Порядок без суеты</h3>
-                    <p class="text-sm text-charcoalLight leading-relaxed">
-                        Каждая сумка подписана: «Родзал», «Послеродовая палата» и «На выписку». Акушерка или муж легко найдут нужную вещь за секунду.
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2">В послеродовую палату</h3>
+                    <p class="text-sm text-charcoalLight leading-relaxed mb-4">
+                        Основной запас на 3–5 дней: подгузники 0+, послеродовые трусики и прокладки, крем для сосков с ланолином, влажные салфетки и детский гель 0+.
                     </p>
+                    <div class="text-xs font-medium text-sageDark">Подписана: «Послеродовое»</div>
                 </div>
 
-                <!-- Карточка 3 -->
                 <div class="reveal bg-cream rounded-3xl p-7 sm:p-8 border border-charcoal/5 shadow-card hover:-translate-y-1 transition-transform">
-                    <div class="w-12 h-12 rounded-2xl bg-blush/35 text-charcoal flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-11 h-11 rounded-2xl bg-blush/50 font-serif text-xl font-bold flex items-center justify-center">03</span>
+                        <span class="text-xs font-medium px-3 py-1 rounded-full bg-warmWhite text-charcoalLight">Средняя • M</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2">Гигиена и выписка</h3>
+                    <p class="text-sm text-charcoalLight leading-relaxed mb-4">
+                        Уходовая косметичка для мамы, полотенца из микрофибры, тапочки, которые легко моются, и отдельное отделение под наряд на выписку.
+                    </p>
+                    <div class="text-xs font-medium text-sageDark">Подписана: «Гигиена / Выписка»</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Готовые наборы -->
+    <section id="sets" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="font-script text-2xl sm:text-3xl text-sageDark">продуманная комплектация</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mt-1">
+                    Готовые наборы
+                </h2>
+                <p class="text-sm sm:text-base text-charcoalLight mt-3">
+                    Нажмите «Что внутри?», чтобы посмотреть полный список позиций по каждой сумке. Любой набор можно дополнить.
+                </p>
+            </div>
+
+            <div id="sets-grid" class="grid md:grid-cols-3 gap-8 items-stretch">
+                <!-- Карточки рендерятся через JS (из Google Таблицы или из базовых данных) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Конструктор -->
+    <section id="builder" class="py-16 sm:py-24 bg-warmWhite border-y border-charcoal/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="font-script text-2xl sm:text-3xl text-sageDark">индивидуальный подход</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mt-1">
+                    Собери свою сумочку
+                </h2>
+                <p class="text-sm sm:text-base text-charcoalLight mt-3">
+                    Отметьте только те позиции, которых у вас ещё нет. Мы аккуратно упакуем их в фирменные прозрачные сумки.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-8 space-y-6" id="builder-categories">
+                    <!-- Категории конструктора рендерятся через JS -->
+                </div>
+
+                <!-- Плавающий итог конструктора -->
+                <div class="lg:col-span-4 lg:sticky lg:top-28 bg-cream rounded-3xl p-6 sm:p-8 border border-charcoal/10 shadow-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-serif text-2xl font-semibold">Ваш состав</h3>
+                        <span class="font-script text-xl text-sageDark">сумочка 37</span>
+                    </div>
+
+                    <div class="space-y-3 py-4 border-y border-charcoal/10 text-sm">
+                        <div class="flex justify-between text-charcoalLight">
+                            <span>Выбрано позиций:</span>
+                            <span id="builder-count" class="font-semibold text-charcoal">0 шт.</span>
+                        </div>
+                        <div class="flex justify-between text-charcoalLight">
+                            <span>Примерный вес:</span>
+                            <span id="builder-weight" class="font-semibold text-charcoal">0.0 кг</span>
+                        </div>
+                        <div class="flex justify-between items-baseline pt-2">
+                            <span class="text-charcoal font-medium">Итоговая стоимость:</span>
+                            <span id="builder-total" class="font-serif text-3xl font-bold text-charcoal">0 ₽</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-charcoalLight mt-4 mb-5 leading-relaxed">
+                        При заказе от 3 500 ₽ — комплект из 3 прозрачных ПВХ-сумок с бирками в подарок.
+                    </p>
+
+                    <button onclick="openOrderModal('Индивидуальный набор из конструктора')" class="w-full py-4 rounded-full bg-charcoal text-warmWhite font-medium text-sm hover:bg-charcoal/90 transition-all shadow-soft">
+                        Оформить свой набор
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 sm:py-24">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 reveal">
+                <span class="font-script text-2xl sm:text-3xl text-sageDark">забота о деталях</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mt-1">
+                    Частые вопросы
+                </h2>
+            </div>
+
+            <div class="space-y-3" id="faq-list">
+                <div class="bg-warmWhite rounded-2xl border border-charcoal/10 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-medium text-charcoal">
+                        <span>На какой неделе лучше заказывать сумку?</span>
+                        <span class="text-xl text-sageDark transition-transform">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-charcoalLight leading-relaxed">
+                        Оптимально — на 34–37 неделе беременности, чтобы сумочка уже стояла собранной и вы не переживали, если роды начнутся чуть раньше срока. Если малыш торопится — доставим набор в день заказа.
+                    </div>
+                </div>
+
+                <div class="bg-warmWhite rounded-2xl border border-charcoal/10 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-medium text-charcoal">
+                        <span>Пропустят ли эти сумки в любой роддом?</span>
+                        <span class="text-xl text-sageDark transition-transform">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-charcoalLight leading-relaxed">
+                        Да, все сумки выполнены из прозрачного сертифицированного ПВХ, который легко обрабатывается дезинфицирующими средствами и полностью соответствует требованиям СанПиН всех роддомов России.
+                    </div>
+                </div>
+
+                <div class="bg-warmWhite rounded-2xl border border-charcoal/10 overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-medium text-charcoal">
+                        <span>Можно ли заменить размер подгузников или убрать лишнее?</span>
+                        <span class="text-xl text-sageDark transition-transform">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-charcoalLight leading-relaxed">
+                        Конечно! Перед сборкой менеджер уточнит предполагаемый вес малыша и ваши пожелания. Мы можем заменить размер подгузников (NB или S), добавить одежду или собрать набор полностью по списку вашего врача.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="bg-charcoal text-warmWhite py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <div class="inline-flex flex-col items-center md:items-start">
+                    <span class="font-serif text-3xl font-semibold leading-none">сумочка 37</span>
+                    <span class="font-script text-2xl text-blush -mt-1 -rotate-2">в роддом</span>
+                </div>
+                <p class="text-xs text-warmWhite/60 mt-3 max-w-xs">
+                    Бережная сборка готовых наборов в роддом. Доставка по г. Иваново и отправка по всей России.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <a id="footer-tg" href="https://t.me/sumochka37_manager" target="_blank" class="px-6 py-3 rounded-full bg-warmWhite/10 hover:bg-warmWhite/20 text-sm font-medium transition-colors">
+                    Написать в Telegram
+                </a>
+                <button onclick="openOrderModal('Консультация с сайта')" class="px-6 py-3 rounded-full bg-blush text-charcoal text-sm font-medium hover:bg-blushDark transition-colors">
+                    Заказать звонок
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно: Состав набора ("Что внутри?") -->
+    <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
+        <div class="bg-warmWhite rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-charcoal/10 max-h-[85vh] flex flex-col">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-charcoal/10">
+                <div>
+                    <span class="font-script text-xl text-sageDark">полный состав комплекта</span>
+                    <h3 id="modal-set-title" class="font-serif text-3xl font-semibold text-charcoal">Набор</h3>
+                </div>
+                <button onclick="closeDetailsModal()" class="p-2 rounded-full hover:bg-cream text-charcoalLight">✕</button>
+            </div>
+            <div id="modal-set-items" class="py-5 overflow-y-auto space-y-2.5 text-sm text-charcoalLight">
+                <!-- Список вещей -->
+            </div>
+            <div class="pt-4 border-t border-charcoal/10 flex items-center justify-between gap-4">
+                <div>
+                    <div class="text-xs text-charcoalLight">Стоимость набора</div>
+                    <div id="modal-set-price" class="font-serif text-2xl font-bold text-charcoal">0 ₽</div>
+                </div>
+                <button id="modal-order-btn" class="px-7 py-3.5 rounded-full bg-charcoal text-warmWhite text-sm font-medium hover:bg-charcoal/90">
+                    Заказать набор
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Оформление заказа -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
+        <div class="bg-warmWhite rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-charcoal/10">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <span class="font-script text-xl text-sageDark">быстрое оформление</span>
+                    <h3 class="font-serif text-3xl font-semibold text-charcoal">Заказать сумочку</h3>
+                </div>
+                <button onclick="closeOrderModal()" class="p-2 rounded-full hover:bg-cream text-charcoalLight">✕</button>
+            </div>
+
+            <form id="orderForm" class="space-y-4">
+                <div class="p-3.5 rounded-2xl bg-cream text-xs text-charcoalLight">
+                    Выбрано: <strong id="order-summary-text" class="text-charcoal font-medium">Набор Оптимальный</strong>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-charcoalLight mb-1">Ваше имя</label>
+                    <input type="text" id="client-name" required placeholder="Например, Анна" class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/10 text-sm focus:outline-none focus:border-charcoal">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-charcoalLight mb-1">Телефон или ник в Telegram</label>
+                    <input type="text" id="client-contact" required placeholder="+7 (999) 000-00-00 или @username" class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/10 text-sm focus:outline-none focus:border-charcoal">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-charcoalLight mb-1">Срок беременности (необязательно)</label>
+                    <input type="text" id="client-week" placeholder="Например, 35 недель" class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/10 text-sm focus:outline-none focus:border-charcoal">
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-full bg-charcoal text-warmWhite font-medium text-sm hover:bg-charcoal/90 transition-all">
+                    Отправить заявку
+                </button>
+            </form>
+
+            <div id="orderSuccess" class="hidden text-center py-6 space-y-3">
+                <div class="w-14 h-14 rounded-full bg-sage/30 text-charcoal flex items-center justify-center mx-auto text-2xl">✓</div>
+                <h4 class="font-serif text-2xl font-semibold">Заявка принята!</h4>
+                <p class="text-sm text-charcoalLight">
+                    Мы скоро свяжемся с вами, чтобы подтвердить состав и удобное время доставки.
+                </p>
+                <button onclick="closeOrderModal()" class="mt-2 px-6 py-2.5 rounded-full bg-cream text-charcoal text-xs font-medium">
+                    Вернуться на сайт
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Базовые данные (используются, если SHEET_ID не задан или таблица недоступна)
+        let SETS_DATA = [
+            {
+                id: 'base',
+                title: 'Базовый',
+                badge: 'Только нужное',
+                price: 3990,
+                desc: 'Минимальный обязательный комплект по требованиям Минздрава для мамы и малыша.',
+                image_url: '',
+                items: [
+                    'Комплект из 3 прозрачных ПВХ-сумок (S, M, L)',
+                    'Папка-файл для документов',
+                    'Впитывающие пелёнки 60×90 (5 шт.)',
+                    'Послеродовые прокладки (1 уп.)',
+                    'Одноразовые трусики-сеточка (3 шт.)',
+                    'Подгузники 0+ Newborn (24 шт.)',
+                    'Влажные детские салфетки 0+ (1 уп.)',
+                    'Жидкое детское мыло с дозатором',
+                    'Вода питьевая без газа 0.5 л (2 шт.)'
+                ]
+            },
+            {
+                id: 'optimal',
+                title: 'Оптимальный',
+                badge: 'Хит будущих мам',
+                price: 6490,
+                featured: true,
+                desc: 'Сбалансированный набор с полным уходом на 3–5 дней в роддоме. Ничего докупать не нужно.',
+                image_url: '',
+                items: [
+                    'Всё из набора «Базовый»',
+                    'Крем для сосков с 100% ланолином',
+                    'Вкладыши для груди (30 шт.)',
+                    'Впитывающие пелёнки 60×60 (10 шт.)',
+                    'Увеличенная пачка подгузников 0+ (44 шт.)',
+                    'Детский крем под подгузник',
+                    'Ватные диски и ватные палочки с ограничителем',
+                    'Дорожный набор гигиены для мамы (щётка, паста, гель, шампунь)',
+                    'Моющиеся тапочки для роддома',
+                    'Носочки и чепчик для малыша в родзал (100% хлопок)'
+                ]
+            },
+            {
+                id: 'max',
+                title: 'Максимум заботы',
+                badge: 'Всё включено',
+                price: 9290,
+                desc: 'Премиальный комплект с одеждой для новорождённого, полотенцами и средствами восстановления.',
+                image_url: '',
+                items: [
+                    'Всё из набора «Оптимальный»',
+                    '2 хлопковых слипа (комбинезона) 56 размера швами наружу',
+                    '2 боди и ползунки из интерлока премиум-качества',
+                    'Муслиновая пелёнка-кокон',
+                    'Набор полотенец из микрофибры для мамы и малыша',
+                    'Компрессионные чулки 1 класса компрессии',
+                    'Накладки на унитаз и бумажные платочки',
+                    'Полезный перекус в родзал (батончики без сахара)'
+                ]
+            }
+        ];
+
+        let CONSTRUCTOR_DATA = [
+            { id: 'c1', category: 'Сумки и документы', name: 'Комплект из 3 прозрачных ПВХ-сумок (S, M, L)', price: 890, weight_g: 450 },
+            { id: 'c2', category: 'Сумки и документы', name: 'Папка на молнии для обменной карты и документов', price: 150, weight_g: 80 },
+            { id: 'c3', category: 'Для мамы в палату', name: 'Послеродовые трусики-шортики (5 шт.)', price: 650, weight_g: 250 },
+            { id: 'c4', category: 'Для мамы в палату', name: 'Прокладки послеродовые стерильные (10 шт.)', price: 420, weight_g: 300 },
+            { id: 'c5', category: 'Для мамы в палату', name: 'Крем с 100% ланолином для заживления', price: 690, weight_g: 50 },
+            { id: 'c6', category: 'Для мамы в палату', name: 'Впитывающие пелёнки 60×90 (10 шт.)', price: 490, weight_g: 600 },
+            { id: 'c7', category: 'Для малыша 0+', name: 'Подгузники премиум 0+ (до 5 кг, 24 шт.)', price: 750, weight_g: 700 },
+            { id: 'c8', category: 'Для малыша 0+', name: 'Влажные салфетки 0+ без отдушек (72 шт.)', price: 220, weight_g: 350 },
+            { id: 'c9', category: 'Для малыша 0+', name: 'Детский гель для подмывания 0+ с дозатором', price: 380, weight_g: 320 },
+            { id: 'c10', category: 'Для малыша 0+', name: 'Комплект в родзал: шапочка + носочки (хлопок)', price: 390, weight_g: 90 }
+        ];
+
+        let selectedBuilderIds = new Set(['c1', 'c3', 'c4', 'c7', 'c8']);
+
+        // Загрузка данных из Google Таблицы (если указан CONFIG.SHEET_ID)
+        async function fetchSheetTab(tabName) {
+            if (!CONFIG.SHEET_ID) return null;
+            const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(tabName)}`;
+            try {
+                const res = await fetch(url);
+                const text = await res.text();
+                const jsonStr = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+                const data = JSON.parse(jsonStr);
+                const cols = data.table.cols.map(c => c.label.trim().toLowerCase());
+                return data.table.rows.map(r => {
+                    const obj = {};
+                    r.c.forEach((cell, i) => {
+                        if (cols[i]) obj[cols[i]] = cell ? (cell.v ?? '') : '';
+                    });
+                    return obj;
+                });
+            } catch (e) {
+                console.warn('Не удалось загрузить лист Google Таблицы:', tabName, e);
+                return null;
+            }
+        }
+
+        async function initData() {
+            if (CONFIG.SHEET_ID) {
+                const [setsRows, consRows, settingsRows] = await Promise.all([
+                    fetchSheetTab('Sets'),
+                    fetchSheetTab('Constructor'),
+                    fetchSheetTab('Settings')
+                ]);
+
+                if (setsRows && setsRows.length) {
+                    SETS_DATA = setsRows.map((r, idx) => ({
+                        id: r.id || `set_${idx}`,
+                        title: r.title || 'Набор',
+                        badge: r.badge || '',
+                        price: Number(r.price) || 0,
+                        featured: String(r.featured).toLowerCase() === 'true' || idx === 1,
+                        desc: r.desc || '',
+                        image_url: r.image_url || '',
+                        items: String(r.items || '').split(';').map(s => s.trim()).filter(Boolean)
+                    }));
+                }
+
+                if (consRows && consRows.length) {
+                    CONSTRUCTOR_DATA = consRows.map((r, idx) => ({
+                        id: r.id || `c_${idx}`,
+                        category: r.category || 'Основное',
+                        name: r.name || 'Позиция',
+                        price: Number(r.price) || 0,
+                        weight_g: Number(r.weight_g) || 100
+                    }));
+                }
+
+                if (settingsRows && settingsRows.length) {
+                    settingsRows.forEach(r => {
+                        if (r.key === 'hero_subtitle' && r.value) {
+                            document.getElementById('hero-subtitle').textContent = r.value;
+                        }
+                        if (r.key === 'hero_image' && r.value) {
+                            document.getElementById('hero-visual-container').innerHTML =
+                                `<img src="${r.value}" alt="сумочка 37 в роддом" class="w-full h-full object-cover rounded-xl">`;
+                        }
+                        if (r.key === 'telegram' && r.value) {
+                            document.getElementById('footer-tg').href = r.value;
+                        }
+                    });
+                }
+            }
+
+            renderSets();
+            renderBuilder();
+            initReveal();
+        }
+
+        function formatPrice(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+        }
+
+        function renderSets() {
+            const grid = document.getElementById('sets-grid');
+            grid.innerHTML = SETS_DATA.map((set, idx) => `
+                <div class="reveal flex flex-col justify-between rounded-3xl p-7 sm:p-8 transition-all ${
+                    set.featured
+                        ? 'bg-charcoal text-warmWhite shadow-soft ring-4 ring-blush/40'
+                        : 'bg-warmWhite text-charcoal border border-charcoal/10 shadow-card'
+                }">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-medium ${
+                                set.featured ? 'bg-blush text-charcoal' : 'bg-cream text-charcoalLight'
+                            }">${set.badge || 'Готовый набор'}</span>
+                            <span class="text-xs opacity-60">${set.items.length} позиций</span>
+                        </div>
+
+                        ${set.image_url ? `
+                            <div class="aspect-[16/10] rounded-2xl overflow-hidden mb-5 bg-cream/20">
+                                <img src="${set.image_url}" alt="${set.title}" class="w-full h-full object-cover">
+                            </div>
+                        ` : ''}
+
+                        <h3 class="font-serif text-3xl font-semibold mb-2">${set.title}</h3>
+                        <p class="text-sm leading-relaxed mb-6 ${set.featured ? 'text-warmWhite/80' : 'text-charcoalLight'}">
+                            ${set.desc}
+                        </p>
+
+                        <ul class="space-y-2 text-xs sm:text-sm mb-6 ${set.featured ? 'text-warmWhite/90' : 'text-charcoalLight'}">
+                            ${set.items.slice(0, 4).map(item => `
+                                <li class="flex items-start gap-2">
+                                    <span class="${set.featured ? 'text-blush' : 'text-sageDark'}">✓</span>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="pt-5 border-t ${set.featured ? 'border-warmWhite/15' : 'border-charcoal/10'}">
+                        <div class="flex items-baseline justify-between mb-4">
+                            <span class="text-xs opacity-70">Стоимость:</span>
+                            <span class="font-serif text-3xl font-bold">${formatPrice(set.price)}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="openDetailsModal(${idx})" class="py-3 px-4 rounded-full text-xs font-medium border transition-colors ${
+                                set.featured
+                                    ? 'border-warmWhite/30 hover:bg-warmWhite/10 text-warmWhite'
+                                    : 'border-charcoal/20 hover:bg-cream text-charcoal'
+                            }">
+                                Что внутри?
+                            </button>
+                            <button onclick="openOrderModal('Набор «${set.title}» (${formatPrice(set.price)})')" class="py-3 px-4 rounded-full text-xs font-medium transition-colors ${
+                                set.featured
+                                    ? 'bg-blush text-charcoal hover:bg-blushDark'
+                                    : 'bg-charcoal text-warmWhite hover:bg-charcoal/90'
+                            }">
+                                Выбрать
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderBuilder() {
+            const container = document.getElementById('builder-categories');
+            const grouped = {};
+            CONSTRUCTOR_DATA.forEach(item => {
+                if (!grouped[item.category]) grouped[item.category] = [];
+                grouped[item.category].push(item);
+            });
+
+            container.innerHTML = Object.entries(grouped).map(([category, items]) => `
+                <div class="bg-cream rounded-3xl p-6 sm:p-7 border border-charcoal/5">
+                    <h3 class="font-serif text-2xl font-semibold text-charcoal mb-4">${category}</h3>
+                    <div class="space-y-2.5">
+                        ${items.map(item => {
+                            const checked = selectedBuilderIds.has(item.id);
+                            return `
+                                <label class="flex items-center justify-between gap-4 p-3.5 rounded-2xl bg-warmWhite border cursor-pointer transition-all ${
+                                    checked ? 'border-charcoal/40 shadow-sm' : 'border-charcoal/5 hover:border-charcoal/20'
+                                }">
+                                    <div class="flex items-center gap-3.5">
+                                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleBuilderItem('${item.id}')" class="w-5 h-5 rounded accent-charcoal cursor-pointer">
+                                        <div>
+                                            <div class="text-sm font-medium text-charcoal">${item.name}</div>
+                                            <div class="text-xs text-charcoalLight">~${item.weight_g} г</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-serif text-lg font-semibold text-charcoal whitespace-nowrap">${formatPrice(item.price)}</span>
+                                </label>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            updateBuilderSummary();
+        }
+
+        function toggleBuilderItem(id) {
+            if (selectedBuilderIds.has(id)) {
+                selectedBuilderIds.delete(id);
+            } else {
+                selectedBuilderIds.add(id);
+            }
+            renderBuilder();
+        }
+
+        function updateBuilderSummary() {
+            let total = 0;
+            let weight = 0;
+            let count = 0;
+            CONSTRUCTOR_DATA.forEach(item => {
+                if (selectedBuilderIds.has(item.id)) {
+                    total += item.price;
+                    weight += item.weight_g;
+                    count++;
+                }
+            });
+            document.getElementById('builder-count').textContent = `${count} шт.`;
+            document.getElementById('builder-weight').textContent = `${(weight / 1000).toFixed(1)} кг`;
+            document.getElementById('builder-total').textContent = formatPrice(total);
+        }
+
+        // Модальные окна
+        function openDetailsModal(idx) {
+            const set = SETS_DATA[idx];
+            document.getElementById('modal-set-title').textContent = `«${set.title}»`;
+            document.getElementById('modal-set-price').textContent = formatPrice(set.price);
+            document.getElementById('modal-set-items').innerHTML = set.items.map(item => `
+                <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-cream/70">
+                    <span class="text-sageDark font-bold">✓</span>
+                    <span class="text-charcoal">${item}</span>
+                </div>
+            `).join('');
+            document.getElementById('modal-order-btn').onclick = () => {
+                closeDetailsModal();
+                openOrderModal(`Набор «${set.title}» (${formatPrice(set.price)})`);
+            };
+            const modal = document.getElementById('detailsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailsModal() {
+            const modal = document.getElementById('detailsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openOrderModal(summary) {
+            if (summary.includes('конструктора')) {
+                const selectedNames = CONSTRUCTOR_DATA
+                    .filter(i => selectedBuilderIds.has(i.id))
+                    .map(i => i.name);
+                const total = document.getElementById('builder-total').textContent;
+                summary = `Свой набор (${selectedNames.length} поз. на ${total})`;
+            }
+            document.getElementById('order-summary-text').textContent = summary;
+            document.getElementById('orderForm').classList.remove('hidden');
+            document.getElementById('orderSuccess').classList.add('hidden');
+            const modal = document.getElementById('orderModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('orderForm').classList.add('hidden');
+            document.getElementById('orderSuccess').classList.remove('hidden');
+        });
+
+        // Мобильное меню и FAQ
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('span:last-child');
+                content.classList.toggle('hidden');
+                icon.textContent = content.classList.contains('hidden') ? '+' : '−';
+            });
+        });
+
+        // Анимация появления
+        function initReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        initData();
+    </script>
+</body>
+</html>
