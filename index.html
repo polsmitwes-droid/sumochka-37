@@ -58,7 +58,6 @@
         .bag-float {
             animation: floatBag 6s ease-in-out infinite;
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #FAF6F0; }
         ::-webkit-scrollbar-thumb { background: #DFB6A7; border-radius: 4px; }
@@ -66,13 +65,13 @@
 </head>
 <body class="antialiased selection:bg-blush selection:text-charcoal">
 
-    <!-- КОНФИГУРАЦИЯ GOOGLE ТАБЛИЦЫ (вставьте ID вашей таблицы между кавычками) -->
+    <!-- КОНФИГУРАЦИЯ САЙТА И GOOGLE ТАБЛИЦЫ -->
     <script>
         const CONFIG = {
-            SHEET_ID: '', // Например: '1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms'
-            TELEGRAM_USERNAME: 'sumochka37_manager',
-            PHONE_DISPLAY: '+7 (900) 370-37-37',
-            PHONE_RAW: '+79003703737'
+            SHEET_ID: '', // Вставьте ID Google Таблицы (между /d/ и /edit)
+            VK_LINK: 'https://vk.com/im?sel=-220000000', // Ссылка на диалог ВК (или из листа Settings)
+            VK_GROUP_URL: 'https://vk.com/sumochka37',
+            PHONE_DISPLAY: '+7 (900) 370-37-37'
         };
     </script>
 
@@ -172,30 +171,23 @@
                                 <span class="font-script text-xl text-sageDark">готово к 37 неделе</span>
                             </div>
 
-                            <!-- Иллюстрация / Фото с первого экрана -->
                             <div id="hero-visual-container" class="aspect-[4/3] rounded-2xl bg-gradient-to-b from-cream to-blush/20 border border-charcoal/5 flex items-center justify-center p-4 overflow-hidden">
                                 <svg viewBox="0 0 320 230" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <!-- Ручки сумки -->
                                     <path d="M105 68C105 32 130 18 160 18C190 18 215 32 215 68" stroke="#2C2A29" stroke-width="4" stroke-linecap="round"/>
                                     <path d="M115 68C115 40 135 28 160 28C185 28 205 40 205 68" stroke="#DFB6A7" stroke-width="3" stroke-linecap="round"/>
-                                    <!-- Предметы внутри (на заднем плане) -->
                                     <rect x="68" y="92" width="58" height="96" rx="12" fill="#C4D1C0"/>
                                     <rect x="78" y="106" width="38" height="10" rx="5" fill="#FFFDF9" opacity="0.8"/>
                                     <rect x="134" y="84" width="52" height="104" rx="14" fill="#F3D8CE"/>
                                     <circle cx="160" cy="115" r="14" fill="#FFFDF9" opacity="0.85"/>
                                     <rect x="194" y="98" width="56" height="90" rx="12" fill="#E6DFD5"/>
                                     <path d="M206 120H238M206 132H230" stroke="#5C5855" stroke-width="2.5" stroke-linecap="round"/>
-                                    <!-- Прозрачный корпус сумки -->
                                     <rect x="48" y="68" width="224" height="136" rx="22" fill="#FFFFFF" fill-opacity="0.35" stroke="#2C2A29" stroke-width="2.5"/>
-                                    <!-- Молния и окантовка -->
                                     <line x1="50" y1="82" x2="270" y2="82" stroke="#DFB6A7" stroke-width="3" stroke-dasharray="6 4"/>
-                                    <!-- Бирка -->
                                     <g transform="translate(188, 146) rotate(-5)">
                                         <rect width="74" height="36" rx="8" fill="#FFFDF9" stroke="#2C2A29" stroke-width="1.5"/>
                                         <text x="37" y="16" text-anchor="middle" fill="#2C2A29" font-family="serif" font-size="11" font-weight="bold">сумочка 37</text>
                                         <text x="37" y="29" text-anchor="middle" fill="#8DA388" font-family="cursive" font-size="12">в роддом</text>
                                     </g>
-                                    <!-- Блик ПВХ -->
                                     <path d="M66 95L92 182" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
                                     <path d="M80 95L98 155" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
                                 </svg>
@@ -279,7 +271,7 @@
             </div>
 
             <div id="sets-grid" class="grid md:grid-cols-3 gap-8 items-stretch">
-                <!-- Карточки рендерятся через JS (из Google Таблицы или из базовых данных) -->
+                <!-- Карточки рендерятся через JS -->
             </div>
         </div>
     </section>
@@ -298,9 +290,7 @@
             </div>
 
             <div class="grid lg:grid-cols-12 gap-8 items-start">
-                <div class="lg:col-span-8 space-y-6" id="builder-categories">
-                    <!-- Категории конструктора рендерятся через JS -->
-                </div>
+                <div class="lg:col-span-8 space-y-6" id="builder-categories"></div>
 
                 <!-- Плавающий итог конструктора -->
                 <div class="lg:col-span-4 lg:sticky lg:top-28 bg-cream rounded-3xl p-6 sm:p-8 border border-charcoal/10 shadow-card">
@@ -394,11 +384,11 @@
             </div>
 
             <div class="flex flex-col sm:flex-row items-center gap-4">
-                <a id="footer-tg" href="https://t.me/sumochka37_manager" target="_blank" class="px-6 py-3 rounded-full bg-warmWhite/10 hover:bg-warmWhite/20 text-sm font-medium transition-colors">
-                    Написать в Telegram
+                <a id="footer-vk" href="https://vk.com/sumochka37" target="_blank" class="px-6 py-3 rounded-full bg-warmWhite/10 hover:bg-warmWhite/20 text-sm font-medium transition-colors">
+                    Мы ВКонтакте
                 </a>
                 <button onclick="openOrderModal('Консультация с сайта')" class="px-6 py-3 rounded-full bg-blush text-charcoal text-sm font-medium hover:bg-blushDark transition-colors">
-                    Заказать звонок
+                    Оформить заказ в ВК
                 </button>
             </div>
         </div>
@@ -414,9 +404,7 @@
                 </div>
                 <button onclick="closeDetailsModal()" class="p-2 rounded-full hover:bg-cream text-charcoalLight">✕</button>
             </div>
-            <div id="modal-set-items" class="py-5 overflow-y-auto space-y-2.5 text-sm text-charcoalLight">
-                <!-- Список вещей -->
-            </div>
+            <div id="modal-set-items" class="py-5 overflow-y-auto space-y-2.5 text-sm text-charcoalLight"></div>
             <div class="pt-4 border-t border-charcoal/10 flex items-center justify-between gap-4">
                 <div>
                     <div class="text-xs text-charcoalLight">Стоимость набора</div>
@@ -429,13 +417,13 @@
         </div>
     </div>
 
-    <!-- Модальное окно: Оформление заказа -->
+    <!-- Модальное окно: Оформление заказа через ВКонтакте -->
     <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
         <div class="bg-warmWhite rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-charcoal/10">
             <div class="flex items-start justify-between mb-4">
                 <div>
-                    <span class="font-script text-xl text-sageDark">быстрое оформление</span>
-                    <h3 class="font-serif text-3xl font-semibold text-charcoal">Заказать сумочку</h3>
+                    <span class="font-script text-xl text-sageDark">быстрый переход в диалог</span>
+                    <h3 class="font-serif text-3xl font-semibold text-charcoal">Заказ ВКонтакте</h3>
                 </div>
                 <button onclick="closeOrderModal()" class="p-2 rounded-full hover:bg-cream text-charcoalLight">✕</button>
             </div>
@@ -451,35 +439,43 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-charcoalLight mb-1">Телефон или ник в Telegram</label>
-                    <input type="text" id="client-contact" required placeholder="+7 (999) 000-00-00 или @username" class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/10 text-sm focus:outline-none focus:border-charcoal">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-charcoalLight mb-1">Срок беременности (необязательно)</label>
+                    <label class="block text-xs font-medium text-charcoalLight mb-1">Срок беременности или ПДР (необязательно)</label>
                     <input type="text" id="client-week" placeholder="Например, 35 недель" class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/10 text-sm focus:outline-none focus:border-charcoal">
                 </div>
 
-                <button type="submit" class="w-full py-4 rounded-full bg-charcoal text-warmWhite font-medium text-sm hover:bg-charcoal/90 transition-all">
-                    Отправить заявку
+                <div>
+                    <label class="block text-xs font-medium text-charcoalLight mb-1">Пожелания или город доставки</label>
+                    <input type="text" id="client-comment" placeholder="Иваново, самовывоз или курьер" class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/10 text-sm focus:outline-none focus:border-charcoal">
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-full bg-[#0077FF] text-white font-medium text-sm hover:bg-[#0066DD] transition-all shadow-soft flex items-center justify-center gap-2">
+                    <span>Перейти в сообщения ВК и отправить</span>
                 </button>
+                <p class="text-[11px] text-center text-charcoalLight">
+                    Откроется диалог ВКонтакте с уже готовым текстом вашего заказа — останется только нажать «Отправить».
+                </p>
             </form>
 
-            <div id="orderSuccess" class="hidden text-center py-6 space-y-3">
+            <div id="orderSuccess" class="hidden text-center py-5 space-y-3">
                 <div class="w-14 h-14 rounded-full bg-sage/30 text-charcoal flex items-center justify-center mx-auto text-2xl">✓</div>
-                <h4 class="font-serif text-2xl font-semibold">Заявка принята!</h4>
-                <p class="text-sm text-charcoalLight">
-                    Мы скоро свяжемся с вами, чтобы подтвердить состав и удобное время доставки.
+                <h4 class="font-serif text-2xl font-semibold">Перенаправляем в ВК...</h4>
+                <p class="text-xs text-charcoalLight">
+                    Если приложение ВКонтакте не открылось автоматически, нажмите кнопку ниже или скопируйте текст заказа:
                 </p>
-                <button onclick="closeOrderModal()" class="mt-2 px-6 py-2.5 rounded-full bg-cream text-charcoal text-xs font-medium">
-                    Вернуться на сайт
-                </button>
+                <textarea id="order-copy-box" readonly rows="4" class="w-full p-3 rounded-xl bg-cream border border-charcoal/10 text-xs text-charcoal resize-none"></textarea>
+                <div class="flex gap-2 justify-center pt-1">
+                    <a id="direct-vk-btn" href="#" target="_blank" class="px-5 py-2.5 rounded-full bg-[#0077FF] text-white text-xs font-medium">
+                        Открыть чат ВК
+                    </a>
+                    <button onclick="copyOrderText()" class="px-5 py-2.5 rounded-full bg-cream text-charcoal text-xs font-medium border border-charcoal/10">
+                        Скопировать текст
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // Базовые данные (используются, если SHEET_ID не задан или таблица недоступна)
         let SETS_DATA = [
             {
                 id: 'base',
@@ -555,8 +551,8 @@
         ];
 
         let selectedBuilderIds = new Set(['c1', 'c3', 'c4', 'c7', 'c8']);
+        let currentOrderDetails = '';
 
-        // Загрузка данных из Google Таблицы (если указан CONFIG.SHEET_ID)
         async function fetchSheetTab(tabName) {
             if (!CONFIG.SHEET_ID) return null;
             const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(tabName)}`;
@@ -574,7 +570,7 @@
                     return obj;
                 });
             } catch (e) {
-                console.warn('Не удалось загрузить лист Google Таблицы:', tabName, e);
+                console.warn('Ошибка чтения листа:', tabName, e);
                 return null;
             }
         }
@@ -593,7 +589,7 @@
                         title: r.title || 'Набор',
                         badge: r.badge || '',
                         price: Number(r.price) || 0,
-                        featured: String(r.featured).toLowerCase() === 'true' || idx === 1,
+                        featured: String(r.featured).toLowerCase() === 'true',
                         desc: r.desc || '',
                         image_url: r.image_url || '',
                         items: String(r.items || '').split(';').map(s => s.trim()).filter(Boolean)
@@ -612,6 +608,9 @@
 
                 if (settingsRows && settingsRows.length) {
                     settingsRows.forEach(r => {
+                        if (r.key === 'hero_badge' && r.value) {
+                            document.getElementById('hero-badge').textContent = r.value;
+                        }
                         if (r.key === 'hero_subtitle' && r.value) {
                             document.getElementById('hero-subtitle').textContent = r.value;
                         }
@@ -619,8 +618,12 @@
                             document.getElementById('hero-visual-container').innerHTML =
                                 `<img src="${r.value}" alt="сумочка 37 в роддом" class="w-full h-full object-cover rounded-xl">`;
                         }
-                        if (r.key === 'telegram' && r.value) {
-                            document.getElementById('footer-tg').href = r.value;
+                        if (r.key === 'vk_dialog_url' && r.value) {
+                            CONFIG.VK_LINK = r.value;
+                        }
+                        if (r.key === 'vk_group_url' && r.value) {
+                            CONFIG.VK_GROUP_URL = r.value;
+                            document.getElementById('footer-vk').href = r.value;
                         }
                     });
                 }
@@ -685,7 +688,7 @@
                             }">
                                 Что внутри?
                             </button>
-                            <button onclick="openOrderModal('Набор «${set.title}» (${formatPrice(set.price)})')" class="py-3 px-4 rounded-full text-xs font-medium transition-colors ${
+                            <button onclick="openOrderModal('Набор «${set.title}» — ${formatPrice(set.price)}')" class="py-3 px-4 rounded-full text-xs font-medium transition-colors ${
                                 set.featured
                                     ? 'bg-blush text-charcoal hover:bg-blushDark'
                                     : 'bg-charcoal text-warmWhite hover:bg-charcoal/90'
@@ -759,7 +762,6 @@
             document.getElementById('builder-total').textContent = formatPrice(total);
         }
 
-        // Модальные окна
         function openDetailsModal(idx) {
             const set = SETS_DATA[idx];
             document.getElementById('modal-set-title').textContent = `«${set.title}»`;
@@ -772,7 +774,7 @@
             `).join('');
             document.getElementById('modal-order-btn').onclick = () => {
                 closeDetailsModal();
-                openOrderModal(`Набор «${set.title}» (${formatPrice(set.price)})`);
+                openOrderModal(`Набор «${set.title}» — ${formatPrice(set.price)}`);
             };
             const modal = document.getElementById('detailsModal');
             modal.classList.remove('hidden');
@@ -787,11 +789,12 @@
 
         function openOrderModal(summary) {
             if (summary.includes('конструктора')) {
-                const selectedNames = CONSTRUCTOR_DATA
-                    .filter(i => selectedBuilderIds.has(i.id))
-                    .map(i => i.name);
+                const selectedItems = CONSTRUCTOR_DATA.filter(i => selectedBuilderIds.has(i.id));
                 const total = document.getElementById('builder-total').textContent;
-                summary = `Свой набор (${selectedNames.length} поз. на ${total})`;
+                summary = `Свой набор из конструктора (${selectedItems.length} поз. на ${total})`;
+                currentOrderDetails = summary + '\nСостав:\n' + selectedItems.map(i => `• ${i.name} (${i.price} ₽)`).join('\n');
+            } else {
+                currentOrderDetails = summary;
             }
             document.getElementById('order-summary-text').textContent = summary;
             document.getElementById('orderForm').classList.remove('hidden');
@@ -807,13 +810,37 @@
             modal.classList.remove('flex');
         }
 
+        // Формирование ссылки ВКонтакте с предзаполненным сообщением
         document.getElementById('orderForm').addEventListener('submit', (e) => {
             e.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const week = document.getElementById('client-week').value.trim();
+            const comment = document.getElementById('client-comment').value.trim();
+
+            let msg = `Здравствуйте! Хочу оформить заказ на сайте «сумочка 37»:\n\n`;
+            msg += `📦 ${currentOrderDetails}\n`;
+            if (name) msg += `👤 Имя: ${name}\n`;
+            if (week) msg += `🤰 Срок: ${week}\n`;
+            if (comment) msg += `📍 Комментарий / город: ${comment}`;
+
+            const separator = CONFIG.VK_LINK.includes('?') ? '&' : '?';
+            const vkUrl = `${CONFIG.VK_LINK}${separator}text=${encodeURIComponent(msg)}`;
+
+            document.getElementById('order-copy-box').value = msg;
+            document.getElementById('direct-vk-btn').href = vkUrl;
+
             document.getElementById('orderForm').classList.add('hidden');
             document.getElementById('orderSuccess').classList.remove('hidden');
+
+            window.open(vkUrl, '_blank');
         });
 
-        // Мобильное меню и FAQ
+        function copyOrderText() {
+            const box = document.getElementById('order-copy-box');
+            box.select();
+            navigator.clipboard.writeText(box.value);
+        }
+
         document.getElementById('mobileMenuBtn').addEventListener('click', () => {
             document.getElementById('mobileMenu').classList.toggle('hidden');
         });
@@ -827,7 +854,6 @@
             });
         });
 
-        // Анимация появления
         function initReveal() {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
